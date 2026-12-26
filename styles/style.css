@@ -13,14 +13,13 @@
 .page {
   display: grid;
   justify-content: center;
-  min-inline-size: 320px;
   min-block-size: 100dvb;
   font-family: var(--main-variable-font), sans-serif;
   font-variation-settings: 'wght' var(--card-main-width);
   background-image: repeating-linear-gradient(to right, #d3d3d3 0 2px, transparent 2px 4px),
                     repeating-linear-gradient(to bottom, #d3d3d3 0 2px, transparent 2px 4px),
                     linear-gradient(to bottom, #e7e7e7 0%, #e7e7e7 0.01%, #1a1a1a 100%);
-  background-size: cover; 
+  background-size: cover;
   padding-block-start: 100px;
   padding-block-end: 100px;
   min-inline-size: 375px; 
@@ -130,6 +129,13 @@ main {
   opacity: 50%;
   text-shadow: -1px 0 var(--bg-page), 0 1px var(--bg-page), 1px 0 var(--bg-page), 0 -1px var(--bg-page);
   mix-blend-mode: hard-light;
+}
+
+@supports ((text-stroke: 1px var(--bg-page)) or (-webkit-text-stroke: 1px var(--bg-page))) {
+  .card_label {
+    text-shadow: none;
+    text-stroke: 1px var(--bg-page);
+  }
 }
 
 .paragraph_card-container {
@@ -322,7 +328,7 @@ main {
     background-color: rgb(0, 0, 0, 0.75);
 }
 
-.button__text-discet{
+.button__text-discet {
   text-transform: uppercase;
   line-height: 150%;
 }
@@ -330,10 +336,6 @@ main {
 .floppy_discet {
   min-inline-size: 39px;
   min-block-size: 39px;
-}
-
-.dialog_button {
-  padding: 0;
 }
 
 @media(width <= 376px) {

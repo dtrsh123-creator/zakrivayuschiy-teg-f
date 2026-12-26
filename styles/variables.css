@@ -1,1 +1,19 @@
 /* В этом файле будут храниться все значения переменных в исходном состоянии, а так же их изменения в зависимости от ширины устройства */
+:root {
+  --main-variable-font: "Inter-Variable";
+  --variable-font: "PressStart2P";
+  --card-main-weight: 400;
+  --card-title-weight: 785;
+  --block-width: clamp(23.4375rem, 16.2852rem + 30.5164vw, 43.75rem);
+  --block-height: clamp(20.4375rem, 19.7054rem + 3.6607vw, 23rem);
+  --stroke-color: #000;
+  --text-color: #000;
+  --bg-page: #fff; 
+  --title-size-icon: clamp(3.0625rem, 2.5723rem + 2.0915vw, 4.0625rem);
+  --title-size: clamp(0.875rem, 0.5993rem + 1.1765vw, 1.4375rem);
+  --font-bold: 785;
+  --btn-width: clamp(19.125rem, 18.4868rem + 2.723vw, 20.9375rem);
+  --dialog-container: clamp(21.3125rem, 21.0982rem + 1.0714vw, 22.0625rem);
+  --animation-fill-color: red;
+  --button-border: 2px solid var(--stroke-color);
+}

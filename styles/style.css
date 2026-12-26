@@ -11,6 +11,344 @@
 */
 
 .page {
+  display: grid;
+  justify-content: center;
   min-inline-size: 320px;
   min-block-size: 100dvb;
+  font-family: var(--main-variable-font), sans-serif;
+  font-variation-settings: 'wght' var(--card-main-width);
+  background-image: repeating-linear-gradient(to right, #d3d3d3 0 2px, transparent 2px 4px),
+                    repeating-linear-gradient(to bottom, #d3d3d3 0 2px, transparent 2px 4px),
+                    linear-gradient(to bottom, #e7e7e7 0%, #e7e7e7 0.01%, #1a1a1a 100%);
+  background-size: cover; 
+  padding-block-start: 100px;
+  padding-block-end: 100px;
+  min-inline-size: 375px; 
+  color: var(--text-color);                
+}
+
+.header {
+  display: grid;
+  justify-content: center;
+  align-items: center;
+  inline-size: var(--block-width);
+  block-size: var(--block-height);
+  border: 2px solid var(--stroke-color);
+  background-color: var(--bg-page);
+  margin-block-end: clamp(6.125rem, 6.0795rem + 0.2273vw, 6.25rem);
+}
+
+.header_container {
+ display: flex;
+ flex-direction: column;
+ gap: 20px;
+ align-items: center;
+}
+
+.header_logo {
+  font-family: var(--variable-font), sans-serif;
+  font-size: var(--title-size-icon);
+}
+
+.header_title {
+  font-family: var(--variable-font), sans-serif;
+  font-size: var(--title-size);
+  text-transform: uppercase;
+}
+
+main {
+  display: grid;
+  justify-items: center;
+  gap: 50px;
+}
+
+.card {
+  max-inline-size: 696px;
+  background-color: var(--bg-page);
+  border: 2px solid var(--stroke-color);
+  inline-size: var(--block-width);
+}
+
+.card_title {
+  padding: 4px 10px;
+  font-variation-settings: "wght" var(--font-bold);
+  font-size: 18px;
+}
+
+.card_image {
+  inline-size: 100%;
+  aspect-ratio: 1/1;
+  object-fit: cover;
+  object-position: center;
+  border-block-end: 2px solid var(--stroke-color);
+  border-block-start: 2px solid var(--stroke-color);
+  filter: brightness(0.6);
+}
+
+.spb_narv {
+  filter: blur(3px);
+}
+
+.temple_yaroslavl {
+  filter: hue-rotate(15deg);
+}
+
+.kazan_kremlin {
+  filter: contrast(150%) blur(2px);
+}
+
+.moskow_mansion {
+  filter: grayscale(75%);
+}
+
+.spb_isaakiy {
+  filter: opacity(60%);
+}
+
+.hermitage {
+  filter: sepia(0.6);
+}
+
+.glazov {
+  filter: saturate(200%);
+}
+
+.moscow-kremlin {
+  filter: invert(100%);
+}
+
+.card_container {
+  position: relative;
+}
+
+.card_label {
+  position: absolute;
+  top: 25px;
+  right: 25px;
+  font-size: 14px;
+  font-family: var(--variable-font);
+  opacity: 50%;
+  text-shadow: -1px 0 var(--bg-page), 0 1px var(--bg-page), 1px 0 var(--bg-page), 0 -1px var(--bg-page);
+  mix-blend-mode: hard-light;
+}
+
+.paragraph_card-container {
+  display: grid;
+  gap: 25px;
+  padding: 25px 25px 0;
+}
+
+.paragraph_card {
+  font-size: 18px;
+  line-height: 21px;
+}
+
+.card_button {
+  display: flex;
+  justify-content: flex-end;
+  margin: 25px 25px 25px 0
+}
+
+.card__icon-button {
+  background-color: transparent;
+  border: 2px solid transparent;
+  transition: border-color 0.3s ease;
+}
+
+.card__icon-button:focus {
+  outline: none;
+}
+
+.card__icon-button:focus-visible {
+  border-color: var(--stroke-color);
+}
+
+.button {
+  transition: box-shadow 0.3s ease;
+  cursor: pointer;
+}
+
+.button:focus {
+  outline: none;
+  box-shadow: 2px 2px 0 0 var(--stroke-color);
+}
+
+.button_decor {
+  position: relative;
+  overflow: hidden;
+}
+
+.button_decor::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: var(--stroke-color);
+  z-index: 0;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.5s ease-in-out;
+}
+
+.button__decor > * {
+    position: relative;
+    z-index: 1;
+}
+
+.button_decor:hover::before {
+  transform: scaleX(1);
+}
+
+.card__like-button {
+  border: var(--button-border);
+  background-color: transparent;
+  block-size: 38px;
+  inline-size: 130px;
+  display: grid;
+  justify-content: center;
+  align-items: center;
+}
+
+.button__text {
+  position: relative;
+  z-index: 1;
+  mix-blend-mode: difference;
+  filter: invert(1);
+  font-family: var(--variable-font);
+  font-size: 14px;
+}
+
+.floppy {
+  position: relative;
+  z-index: 1;
+  mix-blend-mode: difference;
+  filter: invert(1);
+}
+
+.save_memory {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  min-block-size: 55px;
+  inline-size: var(--btn-width);
+  border: var(--button-border);
+}
+
+.contour {
+  fill: var(--stroke-color);
+  transition: fill 0.1s linear;
+}
+
+.core {
+  fill: transparent;
+  transition: fill 0.3s linear 0.03s;
+}
+
+.main-body {
+  fill: transparent;
+  transition: fill 0.3s linear;
+}
+
+.sparks {
+  opacity: 0;
+}
+
+.like-icon:hover .core {
+  fill: var(--stroke-color);
+  transition: fill 0.3s linear;
+}
+
+.like-icon:hover .main-body {
+  fill: var(--stroke-color);
+  transition: fill 0.3s linear 0.05s;
+}
+
+.like-icon:active .core {
+  fill: var(--animation-fill-color);
+  transition: fill 0.3s linear;
+}
+
+.like-icon:active .main-body {
+  fill: var(--animation-fill-color);
+  transition: fill 0.3s linear 0.05s;
+}
+
+.like-icon.is-liked .core {
+  fill: var(--animation-fill-color);
+  transition: fill 0.3s linear;
+}
+
+.like-icon.is-liked .main-body {
+  fill: var(--animation-fill-color);
+  transition: fill 0.3s linear 0.05s;
+}
+
+.like-icon.is-liked .contour {
+  fill: var(--animation-fill-color);
+  transition: fill 0.1s linear 0.06s;
+}
+
+.like-icon.is-liked .heart {
+  animation: increase-heart 0.3s ease-in 0.1s 1;
+}
+
+.heart {
+  transform-origin: center;
+}
+
+.dialog[open] {
+  inline-size: clamp(21.3125rem, 21.0484rem + 1.1268vw, 22.0625rem);
+  display: grid;
+  gap: 30px;
+  padding: 30px;
+}
+
+.dialog_title {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+}
+
+.dialog_button {
+  background-color: transparent;
+  border: var(--button-border);
+  block-size: 38px;
+}
+
+.dialog::backdrop {
+    background-color: rgb(0, 0, 0, 0.75);
+}
+
+.button__text-discet{
+  text-transform: uppercase;
+  line-height: 150%;
+}
+
+.floppy_discet {
+  min-inline-size: 39px;
+  min-block-size: 39px;
+}
+
+.dialog_button {
+  padding: 0;
+}
+
+@media(width <= 376px) {
+  page {
+    padding: 100px 0;
+  }
+
+  .save_memory {
+    flex-direction: column;
+    padding: 17px 20px;
+  }
+  
+  .floppy_save {
+    inline-size: 28px;
+    block-size: 28px;
+  }
+
 }

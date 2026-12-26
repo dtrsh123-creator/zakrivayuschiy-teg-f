@@ -8,7 +8,7 @@
   --block-height: clamp(20.4375rem, 19.7054rem + 3.6607vw, 23rem);
   --stroke-color: #000;
   --text-color: #000;
-  --bg-page: #fff; 
+  --bg-page: #fff;
   --title-size-icon: clamp(3.0625rem, 2.5723rem + 2.0915vw, 4.0625rem);
   --title-size: clamp(0.875rem, 0.5993rem + 1.1765vw, 1.4375rem);
   --font-bold: 785;

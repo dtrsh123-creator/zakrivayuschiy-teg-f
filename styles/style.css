@@ -22,8 +22,8 @@
   background-size: cover;
   padding-block-start: 100px;
   padding-block-end: 100px;
-  min-inline-size: 375px; 
-  color: var(--text-color);                
+  min-inline-size: 375px;
+  color: var(--text-color);             
 }
 
 .header {

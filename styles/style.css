@@ -51,6 +51,10 @@
   text-decoration: none;
 }
 
+.header_logo:focus {
+  outline: none;
+}
+
 .header_title {
   font-family: var(--variable-font), sans-serif;
   font-size: var(--title-size);
@@ -249,6 +253,7 @@ main {
   gap: 8px;
   min-block-size: 55px;
   border: var(--button-border);
+  padding: 0 20px;
 }
 
 .contour {

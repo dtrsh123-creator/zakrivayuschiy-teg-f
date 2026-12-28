@@ -15,10 +15,11 @@
   justify-content: center;
   min-block-size: 100dvb;
   font-family: var(--main-variable-font), sans-serif;
-  font-variation-settings: 'wght' var(--card-main-width);
+  font-variation-settings: "wght" var(--card-main-width);
   background-image: repeating-linear-gradient(to right, #d3d3d3 0 2px, transparent 2px 4px),
                     repeating-linear-gradient(to bottom, #d3d3d3 0 2px, transparent 2px 4px),
                     linear-gradient(to bottom, #e7e7e7 0%, #e7e7e7 0.01%, #1a1a1a 100%);
+  background-attachment: fixed;
   background-size: cover;
   padding-block-start: 100px;
   padding-block-end: 100px;
@@ -38,15 +39,16 @@
 }
 
 .header_container {
- display: flex;
- flex-direction: column;
- gap: 20px;
- align-items: center;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  align-items: center;
 }
 
 .header_logo {
   font-family: var(--variable-font), sans-serif;
   font-size: var(--title-size-icon);
+  text-decoration: none;
 }
 
 .header_title {
@@ -62,16 +64,19 @@ main {
 }
 
 .card {
-  max-inline-size: 696px;
+  max-inline-size: 700px;
   background-color: var(--bg-page);
-  border: 2px solid var(--stroke-color);
   inline-size: var(--block-width);
+  border-inline-end: 2px solid var(--stroke-color);
+  border-block-end: 2px solid var(--stroke-color);
+  border-inline-start: 2px solid var(--stroke-color);
 }
 
 .card_title {
   padding: 4px 10px;
   font-variation-settings: "wght" var(--font-bold);
   font-size: 18px;
+  border-block-start: 2px solid var(--stroke-color);
 }
 
 .card_image {
@@ -84,40 +89,42 @@ main {
   filter: brightness(0.6);
 }
 
-.spb_narv {
+.filter_blur {
   filter: blur(3px);
 }
 
-.temple_yaroslavl {
+.filter_hue-rotate {
   filter: hue-rotate(15deg);
 }
 
-.kazan_kremlin {
+.filter_contrast_blur {
   filter: contrast(150%) blur(2px);
 }
 
-.moskow_mansion {
+.filter_grayscale {
   filter: grayscale(75%);
 }
 
-.spb_isaakiy {
+.filter_opacity {
   filter: opacity(60%);
 }
 
-.hermitage {
+.filter_sepia {
   filter: sepia(0.6);
 }
 
-.glazov {
+.filter_saturate {
   filter: saturate(200%);
 }
 
-.moscow-kremlin {
+.filter_invert {
   filter: invert(100%);
 }
 
 .card_container {
   position: relative;
+  block-size: 696px;
+  border-block-end: 2px solid var(--stroke-color);
 }
 
 .card_label {
@@ -134,7 +141,7 @@ main {
 @supports ((text-stroke: 1px var(--bg-page)) or (-webkit-text-stroke: 1px var(--bg-page))) {
   .card_label {
     text-shadow: none;
-    text-stroke: 1px var(--bg-page);
+    -webkit-text-stroke: 1px var(--bg-page);
   }
 }
 
@@ -159,6 +166,7 @@ main {
   background-color: transparent;
   border: 2px solid transparent;
   transition: border-color 0.3s ease;
+  block-size: 38px;
 }
 
 .card__icon-button:focus {
@@ -223,6 +231,7 @@ main {
   mix-blend-mode: difference;
   filter: invert(1);
   font-family: var(--variable-font);
+  font-weight: 400;
   font-size: 14px;
 }
 
@@ -239,7 +248,6 @@ main {
   align-items: center;
   gap: 8px;
   min-block-size: 55px;
-  inline-size: var(--btn-width);
   border: var(--button-border);
 }
 
@@ -301,6 +309,10 @@ main {
   animation: increase-heart 0.3s ease-in 0.1s 1;
 }
 
+.like-icon.is-liked .sparks {
+  animation: sparks 0.3s ease-in 0.03s 1;
+}
+
 .heart {
   transform-origin: center;
 }
@@ -322,6 +334,7 @@ main {
   background-color: transparent;
   border: var(--button-border);
   block-size: 38px;
+  inline-size: 100%;
 }
 
 .dialog::backdrop {
@@ -339,7 +352,7 @@ main {
 }
 
 @media(width <= 376px) {
-  page {
+  .page {
     padding: 100px 0;
   }
 
@@ -351,6 +364,11 @@ main {
   .floppy_save {
     inline-size: 28px;
     block-size: 28px;
+  }
+
+  .dialog[open] {
+    min-inline-size: 341px;
+    padding: 30px 40px;
   }
 
 }

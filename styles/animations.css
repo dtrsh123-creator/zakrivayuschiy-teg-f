@@ -20,3 +20,13 @@
     transform: scale(1);
   }
 }
+
+@keyframes sparks {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}

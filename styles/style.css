@@ -84,12 +84,11 @@ main {
 }
 
 .card_image {
+  display: block;
   inline-size: 100%;
   aspect-ratio: 1/1;
   object-fit: cover;
   object-position: center;
-  border-block-end: 2px solid var(--stroke-color);
-  border-block-start: 2px solid var(--stroke-color);
   filter: brightness(0.6);
 }
 
@@ -127,8 +126,7 @@ main {
 
 .card_container {
   position: relative;
-  block-size: 696px;
-  border-block-end: 2px solid var(--stroke-color);
+  outline: 2px solid var(--stroke-color);
 }
 
 .card_label {
@@ -254,6 +252,7 @@ main {
   min-block-size: 55px;
   border: var(--button-border);
   padding: 0 20px;
+  background-color: #fff;
 }
 
 .contour {
@@ -315,7 +314,7 @@ main {
 }
 
 .like-icon.is-liked .sparks {
-  animation: sparks 0.3s ease-in 0.03s 1;
+  animation: sparks 0.3s ease-in 0.3s 1;
 }
 
 .heart {
